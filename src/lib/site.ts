@@ -86,7 +86,7 @@ type Project = {
   stack: string;
   // Without links, the entry is labelled "course project".
   links?: { label: string; href: string }[];
-  description: string[];
+  description: string;
 };
 
 export const projects: Project[] = [
@@ -97,10 +97,8 @@ export const projects: Project[] = [
       { label: "live site", href: "https://appahelp.work" },
       { label: "github", href: "https://github.com/johnruge/appa" },
     ],
-    description: [
-      "A job board for people starting out. It reads employers’ own boards across more than 30 hiring systems, including Greenhouse, Lever, Ashby, and Workday, and shows what was posted today or in the last few days. Every job is tagged by level, years of experience asked, visa sponsorship, pay, and more, and links straight to the employer’s page. No login needed.",
-      "The tags come from written rules, not AI: each is set only when the posting says so plainly, and keeps the sentence it was read from. Their accuracy is tested against 540 postings labeled by hand. Search handles typos and short forms, so “FDE” finds Forward Deployed Engineer.",
-    ],
+    description:
+      "A job board for people starting out. Recurring jobs pull postings from Greenhouse, Lever, Workday, and 30+ other hiring systems through a Postgres-backed queue, so parallel workers never read the same board at once, with per-host rate limits and backoff. A FastAPI backend serves the postings with filters and typo-tolerant search. Currently working on vector search to match resumes with jobs.",
   },
   {
     name: "spotmv",
@@ -109,24 +107,27 @@ export const projects: Project[] = [
       { label: "demo", href: "https://spotmv.vercel.app/demo" },
       { label: "github", href: "https://github.com/johnruge/spotmv" },
     ],
-    description: [
-      "A web app that moves every song by an artist from one Spotify playlist to another in one drag. Open up to six playlists side by side, gather an artist’s songs from your whole library, sort, remove duplicates, and compare two playlists.",
-      "Nothing is saved until you’ve reviewed the changes, and you can undo them afterwards. Songs are added to the new playlist before they leave the old one, so a failure halfway never loses a song. The demo uses mock playlists; to edit your own, you run it on your computer with your own Spotify app.",
-    ],
+    description:
+      "A web app for bulk-editing Spotify playlists, where one drag moves every song by an artist from one playlist to another. Edits are staged and previewed, then applied in batches ordered so that a failure partway never loses a song. Every save goes into an encrypted version history that can be rolled back.",
   },
   {
     name: "CrustyDB",
     stack: "Rust",
-    description: [
+    description:
       "Built the slotted-page layout and heap-file storage manager for CrustyDB, an academic relational database, along with the aggregate, hash join, and nested-loop join operators in its volcano-style execution engine. Built as part of CMSC 23500: Database Systems.",
-    ],
   },
   {
     name: "Raft key-value store",
     stack: "Go, gRPC, Protocol Buffers",
-    description: [
+    description:
       "A replicated key-value store built on a from-scratch Raft implementation covering leader election, log replication, and commit-index advancement. Built as part of CMSC 23380: Distributed Systems.",
-    ],
+  },
+  {
+    name: "Trace",
+    stack: "Go, PostgreSQL, React, TypeScript, MCP, Docker",
+    links: [{ label: "github", href: "https://github.com/johnruge/trace" }],
+    description:
+      "A self-hosted search engine for SEC filings, with a web page, a JSON API, and an MCP server for AI agents. It parses a plain-English question into a company, topic, and time period, fetches missing filings under a shared rate limit, and returns the exact figure or passage with a link to the filing.",
   },
   {
     name: "http-server",
@@ -134,15 +135,13 @@ export const projects: Project[] = [
     links: [
       { label: "github", href: "https://github.com/johnruge/http-server-go" },
     ],
-    description: [
+    description:
       "An HTTP/1.1 server built from scratch with persistent connections, static file serving, custom routing, and concurrent request handling.",
-    ],
   },
   {
     name: "lzw-file-compressor",
     stack: "C",
-    description: [
+    description:
       "A lossless Lempel-Ziv-Welch compression and decompression implementation. Built as part of CMSC 14400: Systems Programming II.",
-    ],
   },
 ];

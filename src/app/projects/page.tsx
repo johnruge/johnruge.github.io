@@ -30,13 +30,7 @@ export default function Projects() {
                 <div className="min-w-0 space-y-1">
                   <h2 className="entry-title">{project.name}</h2>
                   <p className="entry-meta">{project.stack}</p>
-                  <div className="space-y-3">
-                    {project.description.map((paragraph) => (
-                      <p key={paragraph} className="entry-copy">
-                        {paragraph}
-                      </p>
-                    ))}
-                  </div>
+                  <p className="entry-copy">{project.description}</p>
                 </div>
               </article>
             ))}
