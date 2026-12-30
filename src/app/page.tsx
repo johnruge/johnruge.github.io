@@ -1,5 +1,6 @@
 import Nav from "@/components/Nav";
-import { experience, links, profile } from "@/lib/site";
+import SiteLink from "@/components/SiteLink";
+import { contactLinks, experience, profile } from "@/lib/site";
 
 export default function Home() {
   return (
@@ -7,24 +8,29 @@ export default function Home() {
       <Nav />
       <main className="site-main max-w-6xl pb-4 sm:pt-24">
         <div className="grid gap-14 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-16">
-          <section className="space-y-5 lg:sticky lg:top-32 lg:self-start">
-            <video
-              src="/video.mp4"
-              autoPlay
-              loop
-              muted
-              playsInline
-              preload="auto"
-              aria-label="short intro video"
-              className="mx-auto aspect-square w-2/5 rounded-lg border border-line object-cover"
-            />
-            <p className="eyebrow">{profile.name}</p>
+          <section className="space-y-5 lg:sticky lg:top-24 lg:self-start">
+            <p className="font-serif text-xl leading-none sm:text-2xl">
+              {profile.shortName}
+            </p>
             <h1 className="text-2xl leading-tight tracking-[-0.04em] sm:text-3xl">
               I like building software for products, research, and education.
             </h1>
             <div className="space-y-4 text-base leading-7 text-copy">
-              <p>{profile.summary}</p>
-              <p>{profile.note}</p>
+              <p>
+                I’m a rising senior at{" "}
+                <SiteLink href="https://www.uchicago.edu">UChicago</SiteLink>{" "}
+                majoring in computer science with an interest in software
+                engineering.
+              </p>
+              <p>
+                Recently, I worked at HubSpot building data ingestion
+                infrastructure. I’ve also built software for pediatric cancer
+                research and conducted HCI research at the{" "}
+                <SiteLink href="https://airlab.cs.uchicago.edu">
+                  AIR Lab
+                </SiteLink>{" "}
+                at UChicago.
+              </p>
             </div>
           </section>
 
@@ -40,21 +46,14 @@ export default function Home() {
                       <ul className="space-y-1 pt-0.5">
                         {item.items.map((sub) => (
                           <li
-                            key={sub.org}
+                            key={sub.detail}
                             className="text-[15px] leading-6 text-muted"
                           >
                             <span className="text-copy">{sub.role}</span> /{" "}
                             {sub.org}
                             {" \u00b7 "}
                             {sub.href ? (
-                              <a
-                                href={sub.href}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="site-link"
-                              >
-                                {sub.detail}
-                              </a>
+                              <SiteLink href={sub.href}>{sub.detail}</SiteLink>
                             ) : (
                               sub.detail
                             )}
@@ -84,13 +83,11 @@ export default function Home() {
               Best way to reach me is email.
             </p>
             <div className="link-row">
-              {links
-                .filter((link) => link.label !== "resume")
-                .map((link) => (
-                  <a key={link.href} href={link.href} className="site-link">
-                    {link.label}
-                  </a>
-                ))}
+              {contactLinks.map((link) => (
+                <SiteLink key={link.href} href={link.href}>
+                  {link.label}
+                </SiteLink>
+              ))}
             </div>
           </div>
         </section>

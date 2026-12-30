@@ -25,13 +25,19 @@ export const metadata: Metadata = {
     "John Rugemalila is a computer science student at the University of Chicago building software for research, education, and useful products.",
 };
 
+// Runs before the first paint, so a saved light theme never flashes dark.
+const applySavedTheme = `try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch{}`;
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" data-theme="dark" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: applySavedTheme }} />
+      </head>
       <body
         className={`${inter.variable} ${ibmPlexMono.variable} ${libreBaskerville.variable} font-sans antialiased`}
       >

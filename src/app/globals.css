@@ -1,12 +1,27 @@
 @import "tailwindcss";
 
+@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
+
 :root {
+  color-scheme: dark;
+  --background: #131312;
+  --foreground: #edebe6;
+  --muted: #918e87;
+  --copy: #cbc8c1;
+  --line: #2c2b28;
+  --link: #edebe6;
+  --selection: #2c4a53;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
   --background: #fbfbfa;
   --foreground: #151515;
   --muted: #8b8984;
   --copy: #343331;
   --line: #e7e3dc;
-  --link: #1a4fd0;
+  --link: #151515;
+  --selection: #d8eef4;
 }
 
 @theme inline {
@@ -33,7 +48,7 @@ a {
 }
 
 ::selection {
-  background: #d8eef4;
+  background: var(--selection);
 }
 
 @layer components {
