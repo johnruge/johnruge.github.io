@@ -103,18 +103,6 @@ export const projects: Project[] = [
     ],
   },
   {
-    name: "Trace",
-    stack: "Go, PostgreSQL, React, TypeScript, MCP, Docker",
-    links: [
-      { label: "demo", href: "https://trace-filings.vercel.app" },
-      { label: "github", href: "https://github.com/johnruge/trace" },
-    ],
-    description: [
-      "A search tool for SEC filings, for you and your AI agents. Ask something like “Microsoft earnings last quarter” or “Nvidia guidance” and it points to the exact figure or passage in the exact filing. Agents can use it through an MCP server or a web API.",
-      "There is no AI inside: rules work out the company, topic, and time, then find the place in the filing. Reported figures come with the same period a year earlier and are checked against the company’s earnings release, and anything it couldn’t find is listed as missing. It runs on your own computer, and the demo shows real saved answers.",
-    ],
-  },
-  {
     name: "spotmv",
     stack: "TypeScript, Next.js, React, Spotify Web API",
     links: [
