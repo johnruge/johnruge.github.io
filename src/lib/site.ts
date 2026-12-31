@@ -99,13 +99,21 @@ type Project = {
 export const projects: Project[] = [
   {
     name: "appa",
-    stack: "Python, FastAPI, PostgreSQL, React, TypeScript, Docker, Caddy",
+    stack:
+      "Python, FastAPI, PostgreSQL, React, TypeScript, Docker, ONNX Runtime, MCP",
     links: [
       { label: "live site", href: "https://appahelp.work" },
       { label: "github", href: "https://github.com/johnruge/appa" },
     ],
     description:
-      "A job board for people starting out. Recurring jobs pull postings from Greenhouse, Lever, Workday, and 30+ other hiring systems through a Postgres-backed queue, so parallel workers never read the same board at once, with per-host rate limits and backoff. A FastAPI backend serves the postings with filters, typo-tolerant search, and résumé matching that combines BM25 with embeddings from a small language model.",
+      "Built and deployed appa, a live job board for new grads and entry-level candidates, with 75,000+ open jobs from 1,700+ companies. Developed integrations with 30+ hiring systems that turn differently formatted postings into one searchable board, with filters for location, pay, field, etc. Built résumé matching that combines keyword search with embeddings from a small, self-hosted language model to rank every open job in under a second. Opened the board to AI agents through a read-only MCP server.",
+  },
+  {
+    name: "Trace",
+    stack: "Go, PostgreSQL, React, TypeScript, MCP, Docker, Caddy",
+    links: [{ label: "github", href: "https://github.com/johnruge/trace" }],
+    description:
+      "Built Trace, an open-source search tool that gives AI agents, and people researching US public companies, the exact number or passage from an SEC filing with a link to check it. Wrote a rule-based engine in Go that turns a plain-English question into a company, topic, and time period, then finds the matching filings and pulls out the answer. Opened it to AI agents through an MCP server.",
   },
   {
     name: "spotmv",
@@ -128,13 +136,6 @@ export const projects: Project[] = [
     stack: "Go, gRPC, Protocol Buffers",
     description:
       "A replicated key-value store built on a from-scratch Raft implementation covering leader election, log replication, and commit-index advancement. Built as part of CMSC 23380: Distributed Systems.",
-  },
-  {
-    name: "Trace",
-    stack: "Go, PostgreSQL, React, TypeScript, MCP, Docker",
-    links: [{ label: "github", href: "https://github.com/johnruge/trace" }],
-    description:
-      "A self-hosted search engine for SEC filings, with a web page, a JSON API, and an MCP server for AI agents. It parses a plain-English question into a company, topic, and time period, fetches missing filings under a shared rate limit, and returns the exact figure or passage with a link to the filing.",
   },
   {
     name: "http-server",
