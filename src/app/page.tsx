@@ -16,7 +16,7 @@ export default function Home() {
 
       <main className="flex min-h-0 flex-1 flex-col gap-7 pt-2">
         <p className="max-w-4xl text-pretty text-base leading-7 text-copy">
-          I’m a rising senior at{" "}
+          I’m a senior at{" "}
           <SiteLink href="https://www.uchicago.edu">UChicago</SiteLink> majoring
           in computer science, with experience in backend systems,
           infrastructure, and product engineering. Recently, I worked at HubSpot
