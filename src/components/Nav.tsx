@@ -3,7 +3,7 @@
 import { useEffect, useState, type MouseEvent } from "react";
 import ThemeToggle from "@/components/ThemeToggle";
 
-const sections = ["projects", "experience"];
+const sections = ["experience", "projects"];
 
 export default function Nav() {
   const [active, setActive] = useState<string>();

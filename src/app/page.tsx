@@ -24,27 +24,6 @@ export default function Home() {
         </p>
 
         <div className="grid min-h-0 flex-1 gap-8 lg:grid-cols-2 lg:gap-6">
-          <ScrollBox id="projects">
-            {projects.map((project) => (
-              <article key={project.name} className="space-y-1.5 px-4 py-4 hover:bg-wash">
-                <div className="flex items-baseline justify-between gap-4">
-                  <h3 className="entry-title">{project.name}</h3>
-                  <p className="label flex shrink-0 gap-x-4">
-                    {project.links
-                      ? project.links.map((link) => (
-                          <SiteLink key={link.href} href={link.href}>
-                            {link.label}
-                          </SiteLink>
-                        ))
-                      : "course project"}
-                  </p>
-                </div>
-                <p className="text-sm leading-6 text-muted">{project.stack}</p>
-                <p className="entry-copy">{project.description}</p>
-              </article>
-            ))}
-          </ScrollBox>
-
           <ScrollBox id="experience">
             {experience.map((job) => (
               <article key={job.org} className="flex gap-4 px-4 py-4 hover:bg-wash">
@@ -87,6 +66,27 @@ export default function Home() {
                     </p>
                   ) : null}
                 </div>
+              </article>
+            ))}
+          </ScrollBox>
+
+          <ScrollBox id="projects">
+            {projects.map((project) => (
+              <article key={project.name} className="space-y-1.5 px-4 py-4 hover:bg-wash">
+                <div className="flex items-baseline justify-between gap-4">
+                  <h3 className="entry-title">{project.name}</h3>
+                  <p className="label flex shrink-0 gap-x-4">
+                    {project.links
+                      ? project.links.map((link) => (
+                          <SiteLink key={link.href} href={link.href}>
+                            {link.label}
+                          </SiteLink>
+                        ))
+                      : "course project"}
+                  </p>
+                </div>
+                <p className="text-sm leading-6 text-muted">{project.stack}</p>
+                <p className="entry-copy">{project.description}</p>
               </article>
             ))}
           </ScrollBox>
