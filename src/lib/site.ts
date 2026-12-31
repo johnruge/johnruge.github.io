@@ -1,83 +1,90 @@
-export const profile = {
-  name: "john rugemalila",
-  shortName: "john.",
-  location: "chicago",
-  school: "university of chicago",
-  role: "computer science student and software engineer",
-};
-
-export const navLinks = [
-  { label: "github", href: "https://github.com/johnruge" },
-  { label: "projects", href: "/projects" },
-  { label: "resume", href: "/johnruge_resume.pdf" },
-];
+export const name = "john rugemalila";
 
 export const contactLinks = [
   { label: "email", href: "mailto:johnruge@uchicago.edu" },
   { label: "linkedin", href: "https://linkedin.com/in/john-rugemalila" },
 ];
 
-type ExperienceItem = {
-  date: string;
+type Experience = {
   org: string;
-  role?: string;
-  place?: string;
+  href: string;
+  role: string;
+  place: string;
+  date: string;
+  logo: string;
+  // Marks without their own background sit on a padded white tile.
+  tile?: boolean;
   summary?: string;
-  // Grouped roles render as compact sub-lines under one heading.
-  items?: { role: string; org: string; detail: string; href?: string }[];
+  courses?: string[];
+  paper?: string;
 };
 
-export const experience: ExperienceItem[] = [
+export const experience: Experience[] = [
   {
-    date: "summer 2026",
     org: "HubSpot",
-    role: "software engineer intern",
-    place: "boston",
+    href: "https://www.hubspot.com",
+    role: "Software engineer intern",
+    place: "Boston, MA",
+    date: "Jun – Aug 2026",
+    logo: "/logos/hubspot.png",
     summary:
       "Built distributed data ingestion infrastructure, developing an async privacy review pipeline that leveraged the ingestion framework to process data and reliably coordinate downstream privacy review.",
   },
   {
-    date: "summer 2025",
-    org: "Data for Common Good",
-    role: "software engineer intern",
-    place: "chicago",
+    org: "Data for the Common Good",
+    href: "https://commons.cri.uchicago.edu",
+    role: "Software engineer intern",
+    place: "Chicago, IL",
+    date: "Jun – Aug 2025",
+    logo: "/logos/d4cg.png",
+    tile: true,
     summary:
       "Built GraphQL data pipelines and caching for pediatric cancer research datasets, reducing response times and repeated API calls.",
   },
   {
-    date: "March 2024 - May 2026",
     org: "Computer Science Instructional Laboratory",
-    role: "software developer",
-    place: "chicago",
+    href: "https://csil.cs.uchicago.edu",
+    role: "Software developer",
+    place: "Chicago, IL",
+    date: "Mar 2024 – May 2026",
+    logo: "/logos/csil.png",
     summary:
       "Led a team of six in developing SemaDoc, an AI-powered documentation tool, and led a team of five maintaining server operations for the CS Instructional Laboratory.",
   },
   {
-    date: "seasonal",
-    org: "Teaching and Research",
-    items: [
-      {
-        role: "research assistant",
-        org: "Amyoli Internet Research Lab (AIR Lab)",
-        detail: "paper",
-        href: "https://dl.acm.org/doi/10.1145/3772318.3790503",
-      },
-      {
-        role: "teaching assistant",
-        org: "UChicago Booth School of Business",
-        detail: "BUSN\u00a032120: Data Analysis with Python and SQL",
-      },
-      {
-        role: "teaching assistant",
-        org: "UChicago Booth School of Business",
-        detail: "BUSN\u00a043100: AI Essentials",
-      },
-      {
-        role: "course staff (grading)",
-        org: "UChicago CS Department",
-        detail: "CMSC\u00a023900: Data Visualization",
-      },
+    org: "Amyoli Internet Research Lab",
+    href: "https://airlab.cs.uchicago.edu",
+    role: "Research assistant",
+    place: "Chicago, IL",
+    date: "Seasonal",
+    logo: "/logos/airlab.png",
+    tile: true,
+    summary:
+      "Conducted human-computer interaction research at the UChicago AIR Lab.",
+    paper: "https://dl.acm.org/doi/10.1145/3772318.3790503",
+  },
+  {
+    org: "Chicago Booth School of Business",
+    href: "https://www.chicagobooth.edu",
+    role: "Teaching assistant",
+    place: "Chicago, IL",
+    date: "Seasonal",
+    logo: "/logos/booth.svg",
+    tile: true,
+    courses: [
+      "BUSN 32120: Data Analysis with Python and SQL",
+      "BUSN 43100: AI Essentials",
     ],
+  },
+  {
+    org: "UChicago Department of Computer Science",
+    href: "https://cs.uchicago.edu",
+    role: "Course staff (grading)",
+    place: "Chicago, IL",
+    date: "Seasonal",
+    logo: "/logos/uchicago-cs.png",
+    tile: true,
+    courses: ["CMSC 23900: Data Visualization"],
   },
 ];
 
@@ -98,7 +105,7 @@ export const projects: Project[] = [
       { label: "github", href: "https://github.com/johnruge/appa" },
     ],
     description:
-      "A job board for people starting out. Recurring jobs pull postings from Greenhouse, Lever, Workday, and 30+ other hiring systems through a Postgres-backed queue, so parallel workers never read the same board at once, with per-host rate limits and backoff. A FastAPI backend serves the postings with filters and typo-tolerant search. Currently working on vector search to match resumes with jobs.",
+      "A job board for people starting out. Recurring jobs pull postings from Greenhouse, Lever, Workday, and 30+ other hiring systems through a Postgres-backed queue, so parallel workers never read the same board at once, with per-host rate limits and backoff. A FastAPI backend serves the postings with filters, typo-tolerant search, and résumé matching that combines BM25 with embeddings from a small language model.",
   },
   {
     name: "spotmv",

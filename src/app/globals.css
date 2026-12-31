@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+/* Room for both boxes side by side: the page stays put and only the boxes scroll. */
+@custom-variant fit (@media (min-width: 64rem) and (min-height: 36rem));
 @custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
 
 :root {
@@ -9,6 +11,7 @@
   --muted: #918e87;
   --copy: #cbc8c1;
   --line: #2c2b28;
+  --wash: #1b1b19;
   --link: #edebe6;
   --selection: #2c4a53;
 }
@@ -17,9 +20,10 @@
   color-scheme: light;
   --background: #fbfbfa;
   --foreground: #151515;
-  --muted: #8b8984;
+  --muted: #716f6a;
   --copy: #343331;
-  --line: #e7e3dc;
+  --line: #e0dcd4;
+  --wash: #f3f1ec;
   --link: #151515;
   --selection: #d8eef4;
 }
@@ -30,6 +34,7 @@
   --color-muted: var(--muted);
   --color-copy: var(--copy);
   --color-line: var(--line);
+  --color-wash: var(--wash);
   --color-link: var(--link);
   --font-sans: var(--font-inter);
   --font-mono: var(--font-ibm-mono);
@@ -52,52 +57,16 @@ a {
 }
 
 @layer components {
-  .site-main {
-    @apply mx-auto max-w-3xl px-6 pb-24 pt-28 tracking-tight sm:px-8 sm:pt-32;
-  }
-
-  .eyebrow {
-    @apply font-mono text-xs uppercase tracking-[0.18em] text-muted;
-  }
-
-  .section {
-    @apply mt-14 border-t border-line pt-8;
-  }
-
-  .section-title {
-    @apply mb-6 font-mono text-xs uppercase tracking-[0.18em] text-muted;
-  }
-
-  .page-title {
-    @apply font-serif text-3xl leading-tight tracking-[-0.04em] sm:text-4xl;
-  }
-
-  .page-copy {
-    @apply max-w-3xl text-[17px] leading-7 text-copy;
-  }
-
-  .entry {
-    @apply grid gap-2 sm:grid-cols-[7rem_1fr] sm:gap-6;
-  }
-
-  .entry-date {
-    @apply font-mono text-xs uppercase tracking-[0.14em] text-muted sm:pt-[5px];
+  .label {
+    @apply font-mono text-xs uppercase tracking-[0.14em] text-muted;
   }
 
   .entry-title {
-    @apply font-serif text-xl leading-snug tracking-[-0.03em];
-  }
-
-  .entry-meta {
-    @apply text-[15px] leading-6 text-muted;
+    @apply font-serif text-lg leading-snug tracking-[-0.03em];
   }
 
   .entry-copy {
-    @apply max-w-3xl break-words text-[15px] leading-6 text-copy;
-  }
-
-  .link-row {
-    @apply flex flex-wrap gap-x-5 gap-y-2 font-mono text-xs uppercase tracking-[0.18em];
+    @apply text-pretty break-words text-[15px] leading-6 text-copy;
   }
 
   .site-link {
