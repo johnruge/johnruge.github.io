@@ -42,14 +42,6 @@ export default function Nav() {
 
   return (
     <nav className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] uppercase tracking-[0.1em] text-muted sm:gap-x-5 sm:text-[13px] sm:tracking-[0.18em]">
-      <a
-        href="https://github.com/johnruge"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="hover:text-foreground"
-      >
-        github
-      </a>
       {sections.map((id) => (
         <a
           key={id}
@@ -61,6 +53,14 @@ export default function Nav() {
           {id}
         </a>
       ))}
+      <a
+        href="https://github.com/johnruge"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="hover:text-foreground"
+      >
+        github
+      </a>
       <a
         href="/johnruge_resume.pdf"
         target="_blank"
