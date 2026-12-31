@@ -95,7 +95,7 @@ export default function Home() {
 
       <footer className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 py-5">
         <p className="text-sm leading-6 text-copy">
-          Best way to reach me is email.
+          Best way to reach me:
         </p>
         <p className="label flex gap-x-5">
           {contactLinks.map((link) => (
